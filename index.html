@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAMSA | لمسة — هدوم رجالي وحريمي وأطفال</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero__copy">
+    <div class="hero__eyebrow">كولكشن الموسم</div>
+    <h1 class="hero__title">ستايلك<br><em>من غير</em> مجهود</h1>
+    <p class="hero__sub">لمسة بسيطة بتفرق — قطع مختارة بعناية لكل أفراد العيلة، من القميص اليومي لفستان السهرة.</p>
+    <div class="hero__actions">
+      <a href="#new" class="btn btn-primary">تسوقي دلوقتي</a>
+      <a href="#sale" class="btn btn-outline">شوفي التخفيضات</a>
+    </div>
+  </div>
+  <div class="hero__visual">
+    <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=1200&q=80" alt="كولكشن لمسة">
+    <div class="hero__tag">
+      <span class="num">40%</span>
+      <span class="lbl">خصم على<br>قطع مختارة</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>تسوقي حسب القسم</h2>
+      <a href="#new" class="view-all">عرض الكل</a>
+    </div>
+  </div>
+  <div class="cat-grid">
+    <a href="men.html" class="cat-card reveal">
+      <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=700&q=80" alt="رجالي">
+      <div class="cat-card__label"><span class="tag-no">01 — MEN</span><h3>رجالي</h3></div>
+    </a>
+    <a href="women.html" class="cat-card reveal">
+      <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=700&q=80" alt="حريمي">
+      <div class="cat-card__label"><span class="tag-no">02 — WOMEN</span><h3>حريمي</h3></div>
+    </a>
+    <a href="kids.html" class="cat-card reveal">
+      <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=700&q=80" alt="أطفال">
+      <div class="cat-card__label"><span class="tag-no">03 — KIDS</span><h3>أطفال</h3></div>
+    </a>
+    <a href="accessories.html" class="cat-card reveal">
+      <img src="https://images.unsplash.com/photo-1611923134239-b9be5816e23c?w=700&q=80" alt="إكسسوارات">
+      <div class="cat-card__label"><span class="tag-no">04 — EXTRA</span><h3>إكسسوارات</h3></div>
+    </a>
+  </div>
+</section>
+
+<!-- ===== NEW ARRIVALS ===== -->
+<section class="section section--stone" id="new">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>وصل حديثًا</h2>
+      <a href="#" class="view-all">عرض الكل</a>
+    </div>
+    <div class="prod-grid" id="grid-new"></div>
+  </div>
+</section>
+
+<!-- ===== PROMO ===== -->
+<section class="promo">
+  <div class="promo__inner reveal">
+    <div class="promo__eyebrow">عضوية لمسة</div>
+    <h2>انضمي وخدي خصم 10% على أول طلب</h2>
+    <p>اشتركي في نشرتنا البريدية واستمتعي بعروض حصرية وأولوية الوصول لكل كولكشن جديد.</p>
+    <a href="#" class="btn btn-primary">سجّلي الآن</a>
+  </div>
+</section>
+
+<!-- ===== MEN ===== -->
+<section class="section" id="men">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>رجالي</h2>
+      <a href="#" class="view-all">عرض الكل</a>
+    </div>
+    <div class="prod-grid" id="grid-men"></div>
+  </div>
+</section>
+
+<!-- ===== WOMEN ===== -->
+<section class="section section--stone" id="women">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>حريمي</h2>
+      <a href="#" class="view-all">عرض الكل</a>
+    </div>
+    <div class="prod-grid" id="grid-women"></div>
+  </div>
+</section>
+
+<!-- ===== KIDS + ACCESSORIES ===== -->
+<section class="section" id="kids">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>أطفال وإكسسوارات</h2>
+      <a href="#" class="view-all">عرض الكل</a>
+    </div>
+    <div class="prod-grid" id="grid-kids-acc"></div>
+  </div>
+</section>
+
+<!-- ===== SALE ===== -->
+<section class="section section--ink" id="sale">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 style="color:var(--cream)">تخفيضات لحد 40%</h2>
+      <a href="#" class="view-all" style="color:var(--cream);border-color:var(--cream)">عرض الكل</a>
+    </div>
+    <div class="prod-grid" id="grid-sale"></div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="script.js"></script>
+<script>
+  function fillGrid(id, list){
+    document.getElementById(id).innerHTML = list.map(productCard).join("");
+  }
+  document.addEventListener("DOMContentLoaded", ()=>{
+    fillGrid("grid-new", PRODUCTS.slice(0,4));
+    fillGrid("grid-men", PRODUCTS.filter(p=>p.catEn==="men"));
+    fillGrid("grid-women", PRODUCTS.filter(p=>p.catEn==="women"));
+    fillGrid("grid-kids-acc", PRODUCTS.filter(p=>p.catEn==="kids"||p.catEn==="accessories"));
+    fillGrid("grid-sale", PRODUCTS.filter(p=>p.oldPrice));
+    initReveal();
+  });
+</script>
+</body>
+</html>

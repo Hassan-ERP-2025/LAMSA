@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سلة المشتريات | LAMSA لمسة</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<div class="container">
+  <div class="breadcrumb"><a href="index.html">الرئيسية</a> / <span>سلة المشتريات</span></div>
+  <div class="section-head reveal">
+    <h2>سلة المشتريات</h2>
+  </div>
+
+  <div class="cart-layout">
+    <div id="cart-list"></div>
+    <div class="summary-box" id="cart-summary"></div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+
+<div class="checkout-overlay" id="checkout-overlay">
+  <div class="checkout-modal">
+    <button class="checkout-close" onclick="closeCheckoutForm()">×</button>
+    <h3>إتمام الطلب</h3>
+    <p class="sub">املا بياناتك وهنبعت تفاصيل طلبك مباشرة على واتساب</p>
+    <form id="checkout-form" onsubmit="submitCheckoutForm(event)">
+      <div class="field">
+        <label>الاسم بالكامل</label>
+        <input type="text" id="ck-name" required placeholder="مثال: محمد أحمد">
+      </div>
+      <div class="field">
+        <label>رقم الهاتف</label>
+        <input type="tel" id="ck-phone" required placeholder="01XXXXXXXXX">
+      </div>
+      <div class="field">
+        <label>المحافظة / المدينة</label>
+        <input type="text" id="ck-city" required placeholder="مثال: الإسكندرية">
+      </div>
+      <div class="field">
+        <label>العنوان بالتفصيل</label>
+        <textarea id="ck-address" required placeholder="الحي، الشارع، رقم العمارة..."></textarea>
+      </div>
+      <div class="field">
+        <label>ملاحظات (اختياري)</label>
+        <textarea id="ck-notes" placeholder="أي تفاصيل إضافية..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary"><span class="wa-icon">🟢</span> إرسال الطلب عبر واتساب</button>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", ()=>{
+    renderCartPage();
+    initReveal();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تفاصيل المنتج | LAMSA لمسة</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<div class="container">
+  <div class="breadcrumb" id="breadcrumb"></div>
+</div>
+
+<div class="container">
+  <div class="pdp" id="pdp-root"></div>
+
+  <div class="section-head reveal" style="margin-top:20px;">
+    <h2>أشياء تكمّل ستايلك</h2>
+  </div>
+  <div class="prod-grid" id="related-grid" style="margin-bottom:90px;"></div>
+</div>
+
+<div id="site-footer"></div>
+<div class="added-toast" id="toast">✓ تمت الإضافة إلى السلة</div>
+
+<script src="script.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const productId = params.get("id") || "p01";
+  const product = PRODUCTS.find(p=>p.id===productId) || PRODUCTS[0];
+
+  let selectedImage = 0;
+  let selectedColor = 0;
+  let selectedSize = 0;
+  let qty = 1;
+
+  function renderPDP(){
+    document.title = product.name + " | LAMSA لمسة";
+
+    document.getElementById("breadcrumb").innerHTML =
+      `<a href="index.html">الرئيسية</a> / <a href="index.html#${product.catEn}">${product.cat}</a> / <span>${product.name}</span>`;
+
+    const off = product.oldPrice ? Math.round((1-product.price/product.oldPrice)*100) : null;
+
+    document.getElementById("pdp-root").innerHTML = `
+      <div class="pdp-gallery">
+        <div class="pdp-thumbs" id="thumbs">
+          ${product.images.map((img,i)=>`
+            <div class="pdp-thumb ${i===selectedImage?'active':''}" data-i="${i}">
+              <img src="${img}" alt="صورة ${i+1}">
+            </div>`).join("")}
+        </div>
+        <div class="pdp-main-img"><img id="main-img" src="${product.images[selectedImage]}" alt="${product.name}"></div>
+      </div>
+
+      <div class="pdp-info">
+        <div class="pdp-cat">${product.cat}</div>
+        <h1 class="pdp-title">${product.name}</h1>
+        <div class="pdp-rating"><span class="stars">★★★★☆</span> (128 تقييم)</div>
+        <div class="pdp-price">
+          <span class="price-now">${product.price} ج.م</span>
+          ${product.oldPrice ? `<span class="price-old">${product.oldPrice} ج.م</span><span class="price-off">-${off}%</span>` : ""}
+        </div>
+        <p class="pdp-desc">${product.desc}</p>
+
+        <div class="opt-block">
+          <label>اللون: <span id="color-label">${product.colors[selectedColor].name}</span></label>
+          <div class="color-options" id="color-options">
+            ${product.colors.map((c,i)=>`<div class="color-dot ${i===selectedColor?'active':''}" data-i="${i}" style="--swatch:${c.hex}" title="${c.name}"></div>`).join("")}
+          </div>
+        </div>
+
+        <div class="opt-block">
+          <label>المقاس</label>
+          <div class="size-options" id="size-options">
+            ${product.sizes.map((s,i)=>`<div class="size-opt ${i===selectedSize?'active':''}" data-i="${i}">${s}</div>`).join("")}
+          </div>
+          <a href="#" class="size-guide">دليل المقاسات</a>
+        </div>
+
+        <div class="qty-row">
+          <label style="font-size:13px;font-weight:700;">الكمية</label>
+          <div class="qty-control">
+            <button id="qty-minus">−</button>
+            <span id="qty-val">1</span>
+            <button id="qty-plus">+</button>
+          </div>
+        </div>
+
+        <div class="pdp-actions">
+          <button class="btn btn-dark" id="add-cart-btn">أضف إلى السلة</button>
+          <button class="btn-wish">♡</button>
+        </div>
+
+        <div class="pdp-meta">
+          <strong>الشحن:</strong> توصيل خلال 2-5 أيام عمل · شحن مجاني فوق 1000 ج.م<br>
+          <strong>الإرجاع:</strong> إرجاع مجاني خلال 14 يوم من الاستلام<br>
+          <strong>الخامة:</strong> تفاصيل العناية بالقطعة داخل العبوة
+        </div>
+      </div>
+    `;
+
+    bindPDPEvents();
+  }
+
+  function bindPDPEvents(){
+    document.querySelectorAll(".pdp-thumb").forEach(el=>{
+      el.addEventListener("click", ()=>{
+        selectedImage = +el.dataset.i;
+        document.getElementById("main-img").src = product.images[selectedImage];
+        document.querySelectorAll(".pdp-thumb").forEach(t=>t.classList.remove("active"));
+        el.classList.add("active");
+      });
+    });
+
+    document.querySelectorAll(".color-dot").forEach(el=>{
+      el.addEventListener("click", ()=>{
+        selectedColor = +el.dataset.i;
+        document.querySelectorAll(".color-dot").forEach(t=>t.classList.remove("active"));
+        el.classList.add("active");
+        document.getElementById("color-label").textContent = product.colors[selectedColor].name;
+      });
+    });
+
+    document.querySelectorAll(".size-opt").forEach(el=>{
+      el.addEventListener("click", ()=>{
+        selectedSize = +el.dataset.i;
+        document.querySelectorAll(".size-opt").forEach(t=>t.classList.remove("active"));
+        el.classList.add("active");
+      });
+    });
+
+    document.getElementById("qty-minus").addEventListener("click", ()=>{
+      if(qty>1){ qty--; document.getElementById("qty-val").textContent = qty; }
+    });
+    document.getElementById("qty-plus").addEventListener("click", ()=>{
+      qty++; document.getElementById("qty-val").textContent = qty;
+    });
+
+    document.getElementById("add-cart-btn").addEventListener("click", ()=>{
+      addToCart({
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        img: product.images[0],
+        color: product.colors[selectedColor].name,
+        size: product.sizes[selectedSize],
+        qty: qty
+      });
+      const toast = document.getElementById("toast");
+      toast.classList.add("show");
+      setTimeout(()=>toast.classList.remove("show"), 2200);
+    });
+  }
+
+  function renderRelated(){
+    const related = PRODUCTS.filter(p=>p.catEn===product.catEn && p.id!==product.id).slice(0,4);
+    const fallback = related.length ? related : PRODUCTS.filter(p=>p.id!==product.id).slice(0,4);
+    document.getElementById("related-grid").innerHTML = fallback.map(productCard).join("");
+  }
+
+  document.addEventListener("DOMContentLoaded", ()=>{
+    renderPDP();
+    renderRelated();
+    initReveal();
+    window.scrollTo(0,0);
+  });
+</script>
+</body>
+</html>

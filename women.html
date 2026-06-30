@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحميل... | LAMSA لمسة</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<section class="hero" id="cat-hero" style="min-height:50vh;"></section>
+
+<div class="container">
+  <div class="breadcrumb" id="breadcrumb"></div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="prod-grid" id="cat-grid-products"></div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="script.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", ()=>{
+    renderCategoryPage("women");
+    initReveal();
+  });
+</script>
+</body>
+</html>
